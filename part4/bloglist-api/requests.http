@@ -1,0 +1,71 @@
+@token = {{login.response.body.token}}
+
+### Login
+# @name login
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "username": "root",
+  "password": "null"
+}
+
+### Create user
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "username": "root",
+  "password": "null",
+  "name": "Gigma"
+}
+
+### Create user with too short username
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "username": "ro",
+  "password": "null",
+  "name": "Gigma"
+}
+
+### Get users
+GET http://localhost:3000/api/users
+
+### GET ALL
+GET http://localhost:3000/api/blogs
+
+### GET wrong id
+GET http://localhost:3000/api/blogs/wrong
+
+### GET valid id
+GET http://localhost:3000/api/blogs/6aff04363f9fdba432d6f068
+
+### Post blog 47
+POST http://localhost:3000/api/blogs
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Ja i te 47 Winogron",
+  "author": "Jean",
+  "url": "/grape",
+  "likes": 47
+}
+
+### Post blog 67
+POST http://localhost:3000/api/blogs
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Tomasz Perła i przygoda z czekoladką",
+  "author": "Girda",
+  "url": "/pearl",
+  "likes": 67
+}
+
+### Delete blog
+DELETE http://localhost:3000/api/blogs/6b1bebd4de67b52071f66b2f
+Authorization: Bearer {{token}}
